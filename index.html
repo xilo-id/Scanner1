@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XSA-NET QR Login</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    text-align:center;
+}
+
+#reader{
+    margin-top:15px;
+}
+
+h2{
+    margin:0;
+}
+
+p{
+    opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>XSA-NET</h2>
+<p>Unlimited Connectivity Together</p>
+
+<div id="reader"></div>
+
+</div>
+
+<script>
+
+function onScanSuccess(decodedText){
+
+    alert("Voucher: " + decodedText);
+
+    // nanti bisa diarahkan ke login hotspot
+    // location.href = "http://login-page?username="+decodedText;
+}
+
+const scanner = new Html5QrcodeScanner(
+    "reader",
+    {
+        fps:10,
+        qrbox:250
+    }
+);
+
+scanner.render(onScanSuccess);
+
+</script>
+
+</body>
+</html>
